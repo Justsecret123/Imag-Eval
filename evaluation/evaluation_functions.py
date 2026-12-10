@@ -4,7 +4,7 @@ import werpy
 from evaluation.llm_judge.codes_info import MODELS
 
 # Set the list of texts
-texts = pd.read_csv("../text.csv", encoding="latin1")
+texts = pd.read_csv("text.csv", encoding="latin1")
 
 
 def compute_WER(row: pd.Series):

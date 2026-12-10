@@ -61,7 +61,8 @@ MODELS = ["z_image_turbo",
           "runway_ml", 
           "adobe_firefly", 
           "dalle", 
-          "flux"]
+          "flux", 
+          "mai-image"]
 
 VALID_EMOTIONS = ['trust',
                   'disgust', 

@@ -1193,6 +1193,203 @@ def generate_image_gpt(code_file):
                             traceback.print_exc()
 
 
+def generate_image_gpt_sunburst(code_file):
+    """
+    Generates images using the gpt-image API. 
+    Doesn't generate if the output file already exists.
+    - Width and Height : 1024x1024
+    """
+
+    # Set the json outputs directory (.json)
+    json_dir = Path("../../outputs/prompts")
+    # Get the list of json files
+    json_files = [p for p in json_dir.glob("*") if p.is_file()]
+    json_files.sort()
+    # Set the image output directory
+    output_dir_name = "../../data/images_refactored/gpt-image-sunburst"
+    output_dir = Path(output_dir_name)
+    # Get the list of files to generate
+    output_files = [p._str for p in output_dir.glob("*") if p.is_file()]
+    output_files.sort()
+
+    # Import relevant packages
+    import requests
+    import time
+    # Set the API parameters
+    azure_endpoint = os.environ["GPT_SUNBURST_ENDPOINT"]
+    api_key = os.environ["GPT_SUNBURST_KEY"]
+    # Set the elements 
+    model_name = "gpt-image-sunburst"
+    # Display a message
+    print("\nGenerating images with gpt-image-2.5-sunburst.\n")
+    # Loop through the files
+    for i,json_file in enumerate(json_files):
+        print(json_file)
+        # Extract the skill code
+        skill_code, robust = extract_code_and_robust(code_file,os.path.basename(json_file))
+        # Exit if skill code <> 0 for now
+        #if skill_code!=0:
+        #    return 0
+        # Initialize the collection
+        elements = dict()
+        # Open the file
+        with open(json_file, "rb") as file:
+            # Load the elements into a dict
+            elements = json.load(file)
+            # Loop through the prompts
+            for prompt in elements["prompts"]:
+                # Get the prompt infos
+                prompt_number, prompt_level, synthetic_prompts = extract_prompt_info(prompt)
+                # Loop through the synthetic prompts
+                for j,gen_prompt in enumerate(synthetic_prompts):
+                    # Set the output file name
+                    output_file_name = set_output_name(model_name=model_name, 
+                                                           skill_code=skill_code, 
+                                                           prompt_level=prompt_level,
+                                                           prompt_number=prompt_number,
+                                                           synthetic_prompt_number=j,
+                                                           output_folder_name=output_dir_name, 
+                                                           robust=robust)
+                    # Check if the file doesn't exist
+                    if output_file_name+".png" not in output_files:
+                        # Display the output file name
+                        print(f"\nOutput file name: {output_file_name}")
+                        # Set the headers
+                        headers = {
+                            "Content-Type": "application/json", 
+                            "Authorization": api_key
+                        }
+                        # Set the payload
+                        payload = { 
+                            "model": "gpt-image-2.5-sunburst", 
+                            "prompt": gen_prompt, 
+                            "size": "1024x1024", 
+                            "quality": "medium", 
+                            "output_format": "png"
+                        }
+                        try:
+                            # Run inference ; generate the image                         
+                            response = requests.post(azure_endpoint, 
+                                headers=headers, 
+                                json=payload
+                                ) 
+                            # Get response data
+                            data = response.json()
+                            # Retrieve the generated image
+                            image_base64 = data["data"][0]["b64_json"]
+                            generated_image = base64.b64decode(image_base64)
+                            # Write the image 
+                            with open(f"{output_file_name}.png", "wb") as file:
+                                file.write(generated_image)
+                            # Display success message
+                            print(f"\nImage generated for : {output_file_name}. Prompt: {gen_prompt}")
+                            # Waiting 15 seconds (request quota)
+                            time.sleep(15.0)        
+                        except Exception:
+                            # Display a message
+                            print(f"Error for image {output_file_name}")
+                            # Display exception
+                            traceback.print_exc()
+
+def generate_image_flux2_pro(code_file):
+    """
+    Generates images using the gpt-image API. 
+    Doesn't generate if the output file already exists.
+    - Width and Height : 1024x1024
+    """
+
+    # Set the json outputs directory (.json)
+    json_dir = Path("../../outputs/prompts")
+    # Get the list of json files
+    json_files = [p for p in json_dir.glob("*") if p.is_file()]
+    json_files.sort()
+    # Set the image output directory
+    output_dir_name = "../../data/images_refactored/flux-2-pro"
+    output_dir = Path(output_dir_name)
+    # Get the list of files to generate
+    output_files = [p._str for p in output_dir.glob("*") if p.is_file()]
+    output_files.sort()
+
+    # Import relevant packages
+    import requests
+    import time
+    # Set the API parameters
+    azure_endpoint = os.environ["FLUX_ENDPOINT"]
+    api_key = os.environ["FLUX_KEY"]
+    # Set the elements 
+    model_name = "FLUX.2-pro"
+    # Display a message
+    print("\nGenerating images with flux-2-pro.\n")
+    # Loop through the files
+    for i,json_file in enumerate(json_files):
+        print(json_file)
+        # Extract the skill code
+        skill_code, robust = extract_code_and_robust(code_file,os.path.basename(json_file))
+        # Exit if skill code <> 0 for now
+        #if skill_code!=0:
+        #    return 0
+        # Initialize the collection
+        elements = dict()
+        # Open the file
+        with open(json_file, "rb") as file:
+            # Load the elements into a dict
+            elements = json.load(file)
+            # Loop through the prompts
+            for prompt in elements["prompts"]:
+                # Get the prompt infos
+                prompt_number, prompt_level, synthetic_prompts = extract_prompt_info(prompt)
+                # Loop through the synthetic prompts
+                for j,gen_prompt in enumerate(synthetic_prompts):
+                    # Set the output file name
+                    output_file_name = set_output_name(model_name=model_name, 
+                                                           skill_code=skill_code, 
+                                                           prompt_level=prompt_level,
+                                                           prompt_number=prompt_number,
+                                                           synthetic_prompt_number=j,
+                                                           output_folder_name=output_dir_name, 
+                                                           robust=robust)
+                    # Check if the file doesn't exist
+                    if output_file_name+".png" not in output_files:
+                        # Display the output file name
+                        print(f"\nOutput file name: {output_file_name}")
+                        # Set the headers
+                        headers = {
+                            "Content-Type": "application/json", 
+                            "Authorization": api_key
+                        }
+                        # Set the payload
+                        payload = { 
+                            "model": "FLUX.2-pro", 
+                            "prompt": gen_prompt, 
+                            "size": "1024x1024", 
+                            "quality": "medium", 
+                            "output_format": "png"
+                        }
+                        try:
+                            # Run inference ; generate the image                         
+                            response = requests.post(azure_endpoint, 
+                                headers=headers, 
+                                json=payload
+                                ) 
+                            # Get response data
+                            data = response.json()
+                            # Retrieve the generated image
+                            image_base64 = data["data"][0]["b64_json"]
+                            generated_image = base64.b64decode(image_base64)
+                            # Write the image 
+                            with open(f"{output_file_name}.png", "wb") as file:
+                                file.write(generated_image)
+                            # Display success message
+                            print(f"\nImage generated for : {output_file_name}. Prompt: {gen_prompt}")
+                            # Waiting 15 seconds (request quota)
+                            time.sleep(15.0)        
+                        except Exception:
+                            # Display a message
+                            print(f"Error for image {output_file_name}")
+                            # Display exception
+                            traceback.print_exc()
+
+
 def generate_image_mai(code_file):
     """
     Generates images using the gpt-image API. 
@@ -1314,7 +1511,9 @@ def initialize_parser():
                                             "z_image", 
                                             "qwen", 
                                             "flux", 
-                                            "mai-image"], default="qwen", help="Generator to use.")
+                                            "mai-image", 
+                                            "gpt-sunburst", 
+                                            "flux-2-pro"], default="qwen", help="Generator to use.")
     parser.add_argument("--seed", type=int, default=42, help="The generator seed.")
 
     return parser
@@ -1374,8 +1573,15 @@ def main():
         # Generate images with gpt-image-1.5
         generate_image_gpt(code_file)
     elif MODEL=="mai-image":
-        # Generate benchmark images with llama-scout
+        # Generate benchmark images with MAI-Image
         generate_image_mai(code_file)
+    elif MODEL=="gpt-sunburst":
+        # Generate benchmark images with GPT-sunburst
+        generate_image_gpt_sunburst(code_file)
+    elif MODEL=="flux-2-pro":
+        # Generate images with FLUX-2.0-pro
+        generate_image_flux2_pro(code_file)
+
 
 
 

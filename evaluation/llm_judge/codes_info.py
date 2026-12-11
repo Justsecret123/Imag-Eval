@@ -62,7 +62,11 @@ MODELS = ["z_image_turbo",
           "adobe_firefly", 
           "dalle", 
           "flux", 
-          "mai-image"]
+          "mai-image", 
+          "gpt-image-sunburst", 
+          "nano-banana-3", 
+          "flux-2-pro", 
+          "FLUX.2-pro"]
 
 VALID_EMOTIONS = ['trust',
                   'disgust', 

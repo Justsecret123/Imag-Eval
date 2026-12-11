@@ -15,8 +15,9 @@
 </div>
 
 
+> To ensure leaderboard integrity and reproducibility, submissions must include the generated images, generation seed, the method used for annotation, and all relevant inference parameters. Reported results will be independently verified, and entries whose reproduced results closely match the submitted scores will be added to the leaderboard. 
 
-> To ensure leaderboard integrity and reproducibility, submissions must include the generated images, generation seed, the method used for annotation, and all relevant inference parameters. Reported results will be independently verified, and entries whose reproduced results closely match the submitted scores will be added to the leaderboard.
+> The public leaderboard focuses on the "All Skills" setting (Counting + Spatial + Size + Color + Emotion + Text + Cohesiveness).
 
 ## 🚀 Recent News
 - **[Sept 2026]** 🎉 [The official leaderboard](https://justsecret123.github.io/imag-eval-leaderboard.io) is now available. 

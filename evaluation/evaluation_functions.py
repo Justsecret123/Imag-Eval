@@ -37,7 +37,7 @@ def compute_WER(row: pd.Series):
             # Remove the model name string
             image_name = image_name.replace(model+"_","")
             # Remove the extension
-            image_name = image_name.replace(".png","")
+            image_name = image_name.replace(".png","") if model!="nano-banana-3" else image_name.replace(".jpeg","")
             break
 
     # Retrieve the row's text

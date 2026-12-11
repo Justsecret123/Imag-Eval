@@ -20,6 +20,7 @@
 > The public leaderboard focuses on the "All Skills" setting (Counting + Spatial + Size + Color + Emotion + Text + Cohesiveness).
 
 ## 🚀 Recent News
+- **[Dec 2026]** New models added to the benchmark : Nano Banana 3, GPT-Image-2.5-Sunburst, FLUX 2.0 pro. 
 - **[Sept 2026]** 🎉 [The official leaderboard](https://justsecret123.github.io/imag-eval-leaderboard.io) is now available. 
 - **[Aug 2026]** 🎉 IMAG-EVAL has been accepted to **EMNLP 2026**.
 - **[Aug 2026]** 📊 Released the first version of the IMAG-EVAL benchmark, comprising **1,140 prompts**, **8,842 evaluation rules**, and **7 evaluation dimensions**: Counting, Spatial Relations, Size Relations, Color Attribution, Emotion Attribution, Text Rendering, and Cohesiveness.
